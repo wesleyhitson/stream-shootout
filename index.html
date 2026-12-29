@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stream Shootout — Compare Artist Streams</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316a34a'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='26' font-weight='700' text-anchor='middle' fill='white'%3EVS%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <p class="eyebrow">Stream Shootout</p>
+    <h1>Top 5 Tracks, Head to Head</h1>
+    <p class="subtitle">Search two artists and compare their five biggest tracks by Spotify streams.</p>
+  </header>
+
+  <p class="data-error" id="data-error" role="alert" hidden></p>
+
+  <main class="arena">
+    <section class="side" id="side-left" aria-label="Left artist">
+      <div class="search">
+        <label class="visually-hidden" for="search-left">Search artist for the left side</label>
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="m20 20-3.5-3.5"></path>
+        </svg>
+        <input
+          id="search-left"
+          class="search-input"
+          type="text"
+          role="combobox"
+          aria-autocomplete="list"
+          aria-expanded="false"
+          aria-controls="listbox-left"
+          aria-haspopup="listbox"
+          placeholder="Search for an artist…"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <ul id="listbox-left" class="suggestions" role="listbox" aria-label="Left artist suggestions" hidden></ul>
+      </div>
+
+      <article class="artist-card is-empty" id="card-left">
+        <h2 class="artist-name" id="name-left">No artist selected</h2>
+        <p class="empty-state" id="empty-left">Search for an artist to see their top 5 tracks.</p>
+        <ol class="track-list" id="tracks-left" aria-label="Top 5 tracks"></ol>
+      </article>
+    </section>
+
+    <div class="vs" aria-hidden="true"><span>VS</span></div>
+
+    <section class="side" id="side-right" aria-label="Right artist">
+      <div class="search">
+        <label class="visually-hidden" for="search-right">Search artist for the right side</label>
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="m20 20-3.5-3.5"></path>
+        </svg>
+        <input
+          id="search-right"
+          class="search-input"
+          type="text"
+          role="combobox"
+          aria-autocomplete="list"
+          aria-expanded="false"
+          aria-controls="listbox-right"
+          aria-haspopup="listbox"
+          placeholder="Search for an artist…"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <ul id="listbox-right" class="suggestions" role="listbox" aria-label="Right artist suggestions" hidden></ul>
+      </div>
+
+      <article class="artist-card is-empty" id="card-right">
+        <h2 class="artist-name" id="name-right">No artist selected</h2>
+        <p class="empty-state" id="empty-right">Search for an artist to see their top 5 tracks.</p>
+        <ol class="track-list" id="tracks-right" aria-label="Top 5 tracks"></ol>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Stream counts via <a href="https://kworb.net/spotify/" target="_blank" rel="noopener noreferrer">Kworb</a>. <span id="artist-count"></span></p>
+  </footer>
+
+  <script src="artists-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
